@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a0303;font-family:Anton,'Noto Color Emoji',sans-serif;}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(ellipse 85% 60% at 50% 48%,#8e1a16 0%,#5c0d0b 45%,#2a0404 85%,#160202 100%);}
+#vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 75% 65% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%);z-index:40}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:45;mix-blend-mode:screen}
+#grain{position:absolute;inset:0;z-index:41;opacity:.07;
+  background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px);}
+.glyph{position:absolute;color:#e0a63a;font-family:Anton;will-change:transform;text-shadow:0 0 18px rgba(255,170,40,.25)}
+#scene{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1700px;perspective-origin:50% 46%;z-index:10}
+#rig{position:absolute;left:540px;top:975px;transform-style:preserve-3d;}
+.ring{position:absolute;left:0;top:0;border-radius:50%;transform-style:preserve-3d;
+  border:9px solid #f2c14e;box-shadow:0 0 30px rgba(255,190,60,.75),inset 0 0 24px rgba(255,190,60,.6);}
+#card{position:absolute;left:-270px;top:-370px;width:540px;height:740px;transform-style:preserve-3d;}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.6);}
+.back{transform:translateZ(-16px) rotateY(180deg)}
+.edge{position:absolute;inset:2px;border-radius:26px;background:#8a5e12;}
+.gloss{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.38) 50%,transparent 60%);pointer-events:none}
+/* front A */
+.A{background:#f3d27a;padding:14px}
+.A .inner{position:absolute;inset:14px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#ff5a2c 0%,#e3261a 45%,#a80f0c 100%)}
+.A .dots{position:absolute;inset:0;opacity:.22;background-image:radial-gradient(#ffd27a 2.4px,transparent 2.6px);background-size:22px 22px}
+.A .label{position:absolute;left:0;right:0;top:0;height:120px;background:#f8e39a;color:#1a0a05;font-size:66px;line-height:120px;text-align:center;letter-spacing:1px;border-bottom:6px solid #1a0a05}
+.A .icon{position:absolute;left:0;right:0;top:150px;height:420px;display:flex;align-items:center;justify-content:center}
+.A .strip{position:absolute;left:0;right:0;bottom:0;height:124px;background:#120707;color:#fff;font-size:54px;line-height:124px;text-align:center;letter-spacing:1px}
+/* back B */
+.B{background:#f2c14e;padding:16px}
+.B.hazard{background:repeating-linear-gradient(-45deg,#111 0 46px,#f2c14e 46px 92px)}
+.B .inner{position:absolute;inset:40px;border-radius:14px;background:rgba(14,6,6,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:30px;border:4px solid #f2c14e}
+.hdr{position:absolute;left:40px;right:40px;text-align:center;z-index:20;white-space:nowrap}
+#src{position:absolute;top:170px;left:50%;transform:translateX(-50%);background:#0b0b0b;color:#fff;font-size:30px;padding:10px 26px;border-radius:40px;letter-spacing:3px;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.line{display:block;text-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.6);}
+.small{color:#fff;font-size:86px;line-height:1.05}
+.big{color:#f2c14e;font-size:128px;line-height:1.02}
+#cap{position:absolute;left:40px;right:40px;top:1470px;text-align:center;z-index:25}
+.w{display:inline-block;margin:0 12px;font-size:92px;line-height:1.08;color:#fff;-webkit-text-stroke:3px #120404;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.45),0 12px 30px rgba(0,0,0,.7)}
+.w.g{color:#f2c14e}
+#cta{position:absolute;left:0;right:0;top:1180px;text-align:center;z-index:25;opacity:0}
+#handle{display:inline-block;background:#e0241a;color:#fff;font-size:38px;padding:12px 30px;border-radius:40px;letter-spacing:2px;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#cta .l1{color:#fff;font-size:120px;line-height:1.05;margin-top:40px}
+#cta .l2{color:#f2c14e;font-size:170px;line-height:1}
+#cta .emo{font-size:120px;margin-top:20px;display:inline-block;font-family:'Noto Color Emoji'}
+</style></head>
+<body><div id="stage">
+<div id="glyphs"></div>
+<div id="src">SOURCE: TMZ</div>
+<div id="hdrs"></div>
+<div id="scene"><div id="rig">
+  <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+  <div id="card">
+    <div class="edge" style="transform:translateZ(-4px)"></div><div class="edge" style="transform:translateZ(-8px)"></div><div class="edge" style="transform:translateZ(-12px)"></div>
+    <div class="face" id="fa"></div>
+    <div class="face back" id="fb"></div>
+  </div>
+</div></div>
+<div id="cap"></div>
+<div id="cta"><div id="handle">@ILSTARXPOSE</div><div class="l1" id="c1"></div><div class="l2" id="c2"></div><div class="emo" id="ce">👇</div></div>
+<div id="grain"></div><div id="vignette"></div><div id="flash"></div>
+</div>
+<script>
+const CFG = window.CFG;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// rng
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+// glyphs
+const G=[];for(let i=0;i<34;i++){const d=document.createElement('div');d.className='glyph';d.textContent=CFG.glyph;
+  const z=rnd();G.push({el:d,x:rnd()*1080,y:rnd()*1920,s:50+z*110,z,r:rnd()*360,vr:(rnd()-.5)*50,vy:10+z*30,ph:rnd()*6});$('glyphs').appendChild(d);}
+// card content
+function cardHTML(c){ if(c.t==='A') return `<div class="A" style="position:absolute;inset:0"><div class="inner"><div class="dots"></div><div class="label">${c.label}</div><div class="icon">${c.icon}</div><div class="strip">${c.strip}</div></div></div><div class="gloss"></div>`;
+  return `<div class="B${c.hazard?' hazard':''}" style="position:absolute;inset:0"><div class="inner">${c.html}</div></div><div class="gloss"></div>`;}
+const beats=CFG.beats; let face=0, prevCard=null, flips=0;
+beats.forEach(b=>{ if(prevCard!==null && b.card!==prevCard){face=1-face;flips++;} b.face=face; b.flipN=flips; b.flipped = prevCard!==null && b.card!==prevCard; prevCard=b.card;});
+let curA=null,curB=null;
+function setFaces(k){ let a=null,bb=null; for(let i=0;i<=k;i++){ if(beats[i].face===0)a=beats[i].card; else bb=beats[i].card; }
+  if(a&&a!==curA){$('fa').innerHTML=cardHTML(CFG.cards[a]);curA=a;} if(bb&&bb!==curB){$('fb').innerHTML=cardHTML(CFG.cards[bb]);curB=bb;} }
+// preload next hidden face content
+function setFacesAt(k){ setFaces(k); const n=beats[k+1]; if(n && n.flipped){ if(n.face===0&&n.card!==curA){$('fa').innerHTML=cardHTML(CFG.cards[n.card]);curA=n.card;} if(n.face===1&&n.card!==curB){$('fb').innerHTML=cardHTML(CFG.cards[n.card]);curB=n.card;} } }
+$('c1').textContent=CFG.cta[0];$('c2').textContent=CFG.cta[1];
+// rings
+[['r1',940,700],['r2',860,860]].forEach(([id,w,h])=>{const e=$(id);e.style.width=w+'px';e.style.height=h+'px';e.style.left=(-w/2)+'px';e.style.top=(-h/2)+'px'});
+// headers & captions
+beats.forEach((b,i)=>{
+  const h=document.createElement('div');h.className='hdr';h.id='h'+i;h.style.top='245px';
+  h.innerHTML=`<span class="line small">${b.top}</span><span class="line big">${b.big}</span>`;$('hdrs').appendChild(h);});
+CFG.caps.forEach((c,i)=>{const d=document.createElement('div');d.id='c_'+i;d.style.cssText='position:absolute;left:0;right:0;top:0;opacity:0';
+  d.innerHTML=c.ws.map(w=>`<span class="w${w.g?' g':''}">${w.w}</span>`).join(' ');$('cap').appendChild(d);});
+function fit(){document.querySelectorAll('.hdr .line').forEach(l=>{l.style.display='block';let fs=parseFloat(getComputedStyle(l).fontSize);
+  const span=document.createElement('span');span.style.cssText=`font-family:Anton;font-size:${fs}px;white-space:nowrap;position:absolute;visibility:hidden`;span.innerHTML=l.innerHTML;document.body.appendChild(span);
+  const w=span.getBoundingClientRect().width;span.remove();if(w>990)l.style.fontSize=(fs*990/w)+'px';});}
+fit();
+const T_END=CFG.dur, T_CTA=CFG.ctaAt;
+function beatAt(t){let k=0;beats.forEach((b,i)=>{if(t>=b.t)k=i});return k}
+window.render=function(t){
+  // glyphs
+  G.forEach(g=>{let y=((g.y - g.vy*t)%2100+2100)%2100-90;const x=g.x+Math.sin(t*.6+g.ph)*20;
+    g.el.style.transform=`translate(${x}px,${y}px) rotate(${g.r+g.vr*t}deg) scale(${.6+g.z*.6})`;g.el.style.fontSize=g.s+'px';g.el.style.opacity=.12+g.z*.28;g.el.style.filter=g.z<.35?'blur(3px)':'none'});
+  const k=beatAt(t), b=beats[k], lt=t-b.t;
+  // headers
+  beats.forEach((bb,i)=>{const e=$('h'+i);if(t>=T_CTA){e.style.opacity=Math.max(0,1-(t-T_CTA)/.25);return}
+    if(i===k){const p=eo(lt/.4);const s=1+(1-back(lt/.45))*0.25;e.style.opacity=p;e.style.transform=`translateY(${(1-p)*-40}px) scale(${s})`;
+      const sm=e.children[0],bg=e.children[1];sm.style.opacity=eo(lt/.25);bg.style.opacity=eo((lt-.1)/.3);bg.style.transform=`scale(${1+0.35*(1-back((lt-.1)/.45))})`;}
+    else if(i===k-1 && lt<.2){e.style.opacity=1-lt/.2;e.style.transform=`translateY(${-60*lt/.2}px)`}
+    else e.style.opacity=0;});
+  // captions synced to narration
+  CFG.caps.forEach((c,i)=>{const e=$('c_'+i); if(c.cta||t<c.t0||t>=c.t1+0.05){e.style.opacity=0;return} e.style.opacity=1; const lt2=t-c.t0;
+    e.querySelectorAll('.w').forEach((w,j)=>{const p=(lt2-j*0.07)/0.16; w.style.opacity=clamp(p*2); w.style.transform=`translateY(${(1-eo(p))*30}px) scale(${.7+.3*back(p)})`;});});
+  // card
+  let cs=b.scale||1, cy=0, cx=0, flipTarget=b.card==='B'?180:0;
+  setFacesAt(k);
+  let rotFlip = (b.flipped ? (b.flipN-1)*180 + 180*eio(lt/.7) : b.flipN*180);
+  // scale tween
+  const prevS=k?(beats[k-1].scale||1):1; cs=prevS+((b.scale||1)-prevS)*eio(lt/.6);
+  // intro
+  const ip=eo(t/1.1); const introZ=-2200*(1-ip); const introR=(1-ip)*-75;
+  // cta
+  let ctaP=0; if(t>=T_CTA){ctaP=eio((t-T_CTA)/.7); const ls=beats[beats.length-1].scale||1; cs=ls+(.62-ls)*ctaP; cy=-260*ctaP; }
+  const ry=Math.sin(t*1.15)*20 + introR + rotFlip, rx=6+Math.sin(t*.8)*5, fy=Math.sin(t*1.6)*14;
+  // beat punch
+  const punch=lt<.3?(1-lt/.3)*.06:0;
+  $('card').style.transform=`translate3d(${cx}px,${cy+fy}px,${introZ}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${cs*(1+punch)})`;
+  const gp=((t*0.35)%1.6)-0.3;document.querySelectorAll('.gloss').forEach(g=>g.style.transform=`translateX(${(gp-0.5)*160}%)`);
+  // rings
+  const rs=cs*(1+punch*.5);
+  $('r1').style.transform=`translate3d(0,${cy+fy}px,${introZ}px) rotateX(72deg) rotateY(${Math.sin(t*.7)*12}deg) rotateZ(${t*55}deg) scale(${rs})`;
+  $('r2').style.transform=`translate3d(0,${cy+fy}px,${introZ}px) rotateX(64deg) rotateY(${-34+Math.sin(t*.5)*8}deg) rotateZ(${-t*42}deg) scale(${rs})`;
+  const ro=clamp((t-.3)/.6); $('r1').style.opacity=ro; $('r2').style.opacity=ro;
+  // flash on beat change
+  let fl=0; beats.forEach(bb=>{const d=t-bb.t; if(d>=0&&d<.18&&bb.t>0) fl=Math.max(fl,.35*(1-d/.18))}); if(t>=T_CTA&&t-T_CTA<.18) fl=Math.max(fl,.35*(1-(t-T_CTA)/.18));
+  if(t<.15) fl=0.6*(1-t/.15);
+  $('flash').style.opacity=fl;
+  // camera shake
+  const sh=lt<.25&&b.t>0?(1-lt/.25)*10:0; $('stage').style.transform=`translate(${Math.sin(t*90)*sh}px,${Math.cos(t*77)*sh}px)`;
+  // CTA
+  $('cta').style.opacity=t>=T_CTA+0.45?1:0;
+  if(t>=T_CTA){const ct=t-T_CTA-0.45;$('handle').style.transform=`scale(${back(ct/.4)})`;
+    $('c1').style.transform=`translateY(${(1-eo((ct-.2)/.35))*60}px)`;$('c1').style.opacity=eo((ct-.2)/.3);
+    $('c2').style.transform=`scale(${.4+.6*back((ct-.4)/.45)})`;$('c2').style.opacity=eo((ct-.4)/.25);
+    $('ce').style.opacity=eo((ct-.7)/.3);$('ce').style.transform=`translateY(${Math.abs(Math.sin(ct*5))*-30}px)`;}
+  // fade out at very end
+  
+};
+render(0);
+</script></body></html>

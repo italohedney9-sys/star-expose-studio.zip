@@ -1,0 +1,12 @@
+{"slug":"example_eisenberg","glyph":"?",
+ "cards":{
+  "blind":{"t":"A","label":"BLIND ITEM","icon":"silhouette_question","strip":"\"THE WORST\""},
+  "secret":{"t":"B","big":"???","sub":"NO NAME<br>GIVEN","small":"TOP SECRET","hazard":true},
+  "vibe":{"t":"B","small":"ON SET","list":["3 MONTHS","\"BLOWHARD\"","NO NAME"]}
+ },
+ "segs":[
+  ["Jesse Eisenberg just called one actor the worst person he's ever worked with.","JESSE EISENBERG SAYS","THIS ACTOR WAS","blind",1],
+  ["Three months on set, and he called him a complete blowhard.","3 MONTHS","ON SET","vibe",1.05],
+  ["But he won't say who it is.","BUT HE","WON'T SAY WHO","secret",1.15]
+ ],
+ "cta":["Who do you think it is? Drop your guess in the comments, and follow Star Expose for more.","DROP YOUR","GUESS"]}
