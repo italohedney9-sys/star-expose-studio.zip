@@ -102,7 +102,7 @@ tail = max(story.get('tail', 1.6), story.get('minDur', 61.0) - t); dur = t + tai
 v = np.concatenate(audio); v = v/max(1e-6, np.abs(v).max())*0.9
 for i, b in enumerate(beats):
     b['d'] = round((beats[i+1]['t'] if i+1 < len(beats) else dur) - b['t'], 3)
-json.dump(dict(out=story['slug'], ticker=story.get('ticker','CELEB NEWS'), theme=story.get('theme','none'), cover=story.get('cover'), dur=round(dur, 2), beats=beats, caps=caps), open(f'{work}/cfg.json', 'w'))
+json.dump(dict(out=story['slug'], ticker=story.get('ticker','CELEB NEWS'), theme=story.get('theme','none'), cover=story.get('cover'), notes=story.get('notes', []), dur=round(dur, 2), beats=beats, caps=caps), open(f'{work}/cfg.json', 'w'))
 
 
 sf.write(f'{work}/voice.wav', v, SR)

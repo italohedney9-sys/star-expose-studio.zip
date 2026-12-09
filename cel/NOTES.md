@@ -1,4 +1,8 @@
-# cel/ — luxury-tabloid Reel pipeline (v3) — committed copy
+# cel/ — STAR EXPOSE Reel pipeline — committed copy
+
+**Current Reel style (Italo approved, Dec 9, 2026): DARK KEYNOTE** → render with `TEMPLATE=keynote_template.html`.
+`lux3_template.html` (luxury tabloid) stays available. Edit `keynote_src.html`, then rebuild the template:
+`python3 cel/make_keynote.py` (inserts the shared line-art PROPS from lux3).
 
 Same files as the STAR EXPOSE design system's `project/pipeline/`, plus caption-sync fixes (Dec 8, 2026).
 Daily runs should use THIS copy (it is newer than the design system's).
@@ -25,3 +29,12 @@ Daily runs should use THIS copy (it is newer than the design system's).
 - Everything sits inside the 4:5 grid crop (y 285–1635). The script warns if content goes past it.
 - Schedule it as the Instagram Reel cover: Zernio `posts_create_post` media item `instagramThumbnail` = the cover's
   raw.githubusercontent.com URL **with the commit SHA instead of `main`** (avoids GitHub's raw cache).
+
+## Dark keynote template (keynote_template.html)
+- Grammar of Lemo-Opuscar's Dark Tech Keynote (MIT), recoloured: onyx stage + 48 px hairline grid, pearl text, crimson as the ONLY accent.
+- Every scene is a UI window ("EXPOSE FILE 0N") that expands in and collapses out; hook = notification storm + light reveal of the name;
+  fact = figure scrambles then locks in crimson; list = rows with initials avatars (never faces); name = typed with caret; timeline = nodes
+  (twist node lit in crimson); end = one lit card + cursor pressing COMMENT BELOW.
+- Hook notifications show the story's own headlines: optional story field `notes` [[LABEL, "Short headline"], ...]; otherwise each
+  scene's kicker + first line. NEVER invented fan quotes or comments.
+- Captions: a dark toast pill, each word appears at its spoken time, keywords get a crimson block.
