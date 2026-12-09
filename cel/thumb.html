@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Bodoni Moda';src:url('FONTDIR/bodoni-moda-latin-900-italic.woff2');font-weight:900;font-style:italic;font-display:block}
+@font-face{font-family:'Archivo Narrow';src:url('FONTDIR/archivo-narrow-latin-700-normal.woff2');font-weight:700;font-display:block}
+@font-face{font-family:'DM Mono';src:url('FONTDIR/dm-mono-latin-500-normal.woff2');font-weight:500;font-display:block}
+:root{--onyx:#0A0A0B;--onyx-700:#1E1E21;--onyx-600:#2B2B2F;--smoke:#A8A199;--pearl:#F4EFE7;--crimson:#C8102E;--crimson-deep:#8A0B20;--crimson-light:#EC3A52;--m:72px}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--onyx);color:var(--pearl)}
+/* Instagram grid crops the middle 1080x1350 (y 285-1635): everything that matters lives inside it */
+#spot{position:absolute;left:-200px;right:-200px;top:380px;height:1100px;background:radial-gradient(ellipse 50% 50% at 42% 50%,rgba(244,239,231,.11),rgba(244,239,231,.035) 45%,transparent 70%)}
+#wm{position:absolute;right:-170px;top:640px;width:900px;height:900px;opacity:.07}
+#wm path{fill:var(--crimson)}
+#frame{position:absolute;left:36px;right:36px;top:300px;bottom:300px;border:1px solid var(--onyx-600)}
+#top{position:absolute;left:var(--m);right:var(--m);top:344px;display:flex;justify-content:space-between;align-items:center}
+#top img{width:230px;display:block}
+#tag{font-family:'DM Mono';font-weight:500;font-size:24px;letter-spacing:.18em;color:var(--smoke);border:1px solid var(--onyx-600);padding:10px 16px 8px}
+#tag b{color:var(--crimson-light);font-weight:500}
+#body{position:absolute;left:var(--m);right:var(--m);top:470px}
+.kick{font-family:'DM Mono';font-weight:500;font-size:30px;letter-spacing:.2em;color:var(--crimson-light);text-transform:uppercase;white-space:nowrap;margin-bottom:26px}
+.name{font-family:'Bodoni Moda';font-weight:900;font-style:italic;line-height:.96;letter-spacing:-.02em;color:var(--pearl)}
+.name span{display:block;width:max-content;white-space:nowrap;padding-right:.08em}
+.vel{position:relative;height:4px;background:var(--crimson);margin:46px 0 44px 28px}
+.vel svg{position:absolute;left:-40px;top:-28px;width:60px;height:60px}
+.hook{font-family:'Archivo Narrow';font-weight:700;line-height:1;text-transform:uppercase;color:var(--pearl);letter-spacing:.005em}
+.hook span{display:block;width:max-content;white-space:nowrap}
+.hook span+span{margin-top:.1em}
+.hook em{font-style:normal;display:inline-block;line-height:1.04;background:var(--crimson);color:var(--pearl);padding:0 .12em;margin:0 -.04em;box-shadow:inset 0 -.08em 0 var(--crimson-deep)}
+#prop{position:absolute;right:var(--m);top:1330px;width:210px;height:210px}
+#prop .ac{fill:var(--crimson)}
+#foot{position:absolute;left:var(--m);right:var(--m);top:1520px;display:flex;align-items:center;gap:18px;font-family:'DM Mono';font-weight:500;font-size:24px;letter-spacing:.24em;color:var(--smoke)}
+#foot i{flex:1;height:1px;background:var(--onyx-600)}
+#foot svg{width:26px;height:26px}
+</style></head><body>
+<div id="spot"></div>
+<svg id="wm" viewBox="0 0 400 400"><path d="M200 0 Q200 200 400 200 Q200 200 200 400 Q200 200 0 200 Q200 200 200 0Z"/></svg>
+<div id="frame"></div>
+<div id="top"><img src="FONTDIR/star-expose-wordmark-dark.svg"><div id="tag"></div></div>
+<div id="body"><div class="kick" id="kick"></div><div class="name" id="name"></div>
+ <div class="vel"><svg viewBox="0 0 400 400"><path d="M200 0 Q200 200 400 200 Q200 200 200 400 Q200 200 0 200 Q200 200 200 0Z" fill="#C8102E"/></svg></div>
+ <div class="hook" id="hook"></div></div>
+<svg id="prop" viewBox="0 0 400 400"></svg>
+<div id="foot"><svg viewBox="0 0 400 400"><path d="M200 0 Q200 200 400 200 Q200 200 200 400 Q200 200 0 200 Q200 200 200 0Z" fill="#C8102E"/></svg><span>THE STORY BEHIND THE SPOTLIGHT</span><i></i></div>
+<script>
+window.renderThumb = async function(T, PROPS){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  document.getElementById('tag').innerHTML = T.tag || 'VIA <b>TMZ</b>';
+  document.getElementById('kick').textContent = T.kicker || '';
+  document.getElementById('name').innerHTML = String(T.name).split('|').map(l=>`<span>${esc(l)}</span>`).join('');
+  const key = new Set((T.key||[]).map(w=>w.toUpperCase()));
+  document.getElementById('hook').innerHTML = (T.lines||[]).map(l=>`<span>${l.split(' ').map(w=>key.has(w.replace(/[^A-Z0-9']/gi,'').toUpperCase())?`<em>${esc(w)}</em>`:esc(w)).join(' ')}</span>`).join('');
+  document.getElementById('prop').innerHTML = (PROPS && PROPS[T.prop]) || '';
+  await document.fonts.ready;
+  const fit=(el,max,min,w)=>{ let s=max; el.style.fontSize=s+'px'; while(s>min && [...el.children].some(c=>c.getBoundingClientRect().width>w)){ s-=2; el.style.fontSize=s+'px'; } return s; };
+  const W=936;
+  fit(document.getElementById('name'), 230, 120, W);
+  // hook stays clear of the prop on its last line
+  const hs=fit(document.getElementById('hook'), 170, 80, W);
+  const hook=document.getElementById('hook'), prop=document.getElementById('prop'), hb=hook.getBoundingClientRect();
+  if(T.prop && PROPS[T.prop]){ const last=hook.lastElementChild.getBoundingClientRect(); const free=1008-last.right;
+    if(free>=170){ const z=Math.min(250,free-30); prop.style.width=prop.style.height=z+'px'; prop.style.right='72px'; prop.style.top=(last.top+last.height/2-z/2)+'px'; }
+    else { const top=hb.bottom+24, z=Math.max(0,Math.min(230,1490-top)); prop.style.top=top+'px'; prop.style.width=prop.style.height=z+'px'; } }
+  let bottom=Math.max(hb.bottom, prop.getBoundingClientRect().bottom);
+  const dy=Math.max(0,Math.floor((1480-bottom)/2));  // center the block between the top bar and the footer
+  if(dy){ const body=document.getElementById('body'); body.style.top=(470+dy)+'px'; prop.style.top=(parseFloat(getComputedStyle(prop).top)+dy)+'px'; bottom+=dy; }
+  return {hook:hs, bottom};
+};
+</script>
+</body></html>

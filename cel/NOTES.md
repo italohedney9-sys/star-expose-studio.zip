@@ -15,3 +15,13 @@ Daily runs should use THIS copy (it is newer than the design system's).
 
 ## Template fixes
 - Timeline date column auto-shrinks to fit (`THEN`, `NOW`, `2002` all fit). Keep labels ≤5 chars.
+
+## Thumbnail (post cover) — every Reel
+- `node cel/thumb.js cel/stories/<slug>.json` → `cel/work/<slug>/<slug>_cover.jpg`. `cel_render.js <slug> full` runs it
+  automatically when the story file is named `<slug>.json`.
+- Story field `thumb`: `{kicker, name:"First|Last", lines:[2 short hook lines, ≤3 words each], key:["ONE WORD"], prop, tag}`.
+  The `key` word gets the crimson block — pick the most clickable word (SNUBBED, ENGAGED, SPLIT, SUED, FIRED…).
+  Falls back to `cover`.
+- Everything sits inside the 4:5 grid crop (y 285–1635). The script warns if content goes past it.
+- Schedule it as the Instagram Reel cover: Zernio `posts_create_post` media item `instagramThumbnail` = the cover's
+  raw.githubusercontent.com URL **with the commit SHA instead of `main`** (avoids GitHub's raw cache).

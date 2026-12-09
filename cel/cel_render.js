@@ -37,6 +37,10 @@ async function open() {
     await page.evaluate(() => (window.renderCover ? window.renderCover() : render(2.4)));
     await page.screenshot({ path: `${W}/${cfg.out}_cover.jpg`, type: 'jpeg', quality: 92 });
     await browser.close();
+    // the post thumbnail: cel/thumb.js (grid-safe ReelCover) replaces the plain cover when the story file is found
+    const sj = path.join(__dirname, 'stories', `${name}.json`);
+    if (fs.existsSync(sj)) spawnSync('node', [path.join(__dirname, 'thumb.js'), sj, `${W}/${cfg.out}_cover.jpg`], { stdio: 'inherit' });
+    else console.warn('WARN: no cel/stories/' + name + '.json, run node cel/thumb.js <story.json> for the thumbnail');
     console.log('done', `${W}/${cfg.out}.mp4`);
     return;
   }

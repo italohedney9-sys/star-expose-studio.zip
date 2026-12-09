@@ -10,18 +10,28 @@
   "kind": "hook",
   "kicker": "AVENGERS: DOOMSDAY",
   "name": "Robert|Downey Jr.",
-  "lines": ["SNUBBED", "SIMU LIU?"],
-  "tag": "VIA <b>TMZ</b> · DEC 8, 2026"
+  "lines": [
+   "SNUBBED",
+   "SIMU LIU?"
+  ],
+  "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026"
  },
  "scenes": [
   {
    "say": "Robert Downey Junior just walked right past Simu Liu.",
    "kind": "hook",
-   "kicker": "AVENGERS: DOOMSDAY · VIRAL",
+   "kicker": "AVENGERS: DOOMSDAY \u00b7 VIRAL",
    "name": "Robert|Downey Jr.",
-   "lines": ["WALKED RIGHT PAST", "SIMU LIU"],
-   "hl": ["PAST", "SIMU", "LIU."],
-   "tag": "VIA <b>TMZ</b> · DEC 8, 2026",
+   "lines": [
+    "WALKED RIGHT PAST",
+    "SIMU LIU"
+   ],
+   "hl": [
+    "PAST",
+    "SIMU",
+    "LIU."
+   ],
+   "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026",
    "prop": "camera"
   },
   {
@@ -29,9 +39,15 @@
    "kind": "fact",
    "kicker": "THE VIRAL CLIP",
    "figure": "LONDON",
-   "lines": ["DOOMSDAY PHOTO CALL", "~HUG AFTER HUG"],
-   "hl": ["LONDON", "HUGGED"],
-   "tag": "VIA <b>TMZ</b> · DEC 8, 2026",
+   "lines": [
+    "DOOMSDAY PHOTO CALL",
+    "~HUG AFTER HUG"
+   ],
+   "hl": [
+    "LONDON",
+    "HUGGED"
+   ],
+   "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026",
    "prop": "film"
   },
   {
@@ -39,9 +55,21 @@
    "kind": "list",
    "kicker": "THE MOMENT",
    "name": "Side by side",
-   "items": [["Downey", "Hugs the cast"], ["Simu Liu", "A shoulder pat"]],
-   "hl": ["SHOULDER", "SNUB."],
-   "tag": "VIA <b>TMZ</b> · DEC 8, 2026",
+   "items": [
+    [
+     "Downey",
+     "Hugs the cast"
+    ],
+    [
+     "Simu Liu",
+     "A shoulder pat"
+    ]
+   ],
+   "hl": [
+    "SHOULDER",
+    "SNUB."
+   ],
+   "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026",
    "prop": "phone"
   },
   {
@@ -49,8 +77,14 @@
    "kind": "name",
    "kicker": "SOURCES TOLD TMZ",
    "name": "Out of|context",
-   "lines": ["THE CLIP DOESN'T", "TELL THE STORY"],
-   "hl": ["SOURCES", "CONTEXT."],
+   "lines": [
+    "THE CLIP DOESN'T",
+    "TELL THE STORY"
+   ],
+   "hl": [
+    "SOURCES",
+    "CONTEXT."
+   ],
    "tag": "SOURCES TOLD <b>TMZ</b>",
    "prop": "camera"
   },
@@ -59,8 +93,20 @@
    "kind": "timeline",
    "kicker": "THE TWIST",
    "name": "The real story",
-   "items": [["THEN", "Greets cast he hadn't seen"], ["NOW", "Nearly inseparable"]],
-   "hl": ["TWIST?", "INSEPARABLE."],
+   "items": [
+    [
+     "THEN",
+     "Greets cast he hadn't seen"
+    ],
+    [
+     "NOW",
+     "Nearly inseparable"
+    ]
+   ],
+   "hl": [
+    "TWIST?",
+    "INSEPARABLE."
+   ],
    "tag": "SOURCES TOLD <b>TMZ</b>",
    "prop": "star",
    "twist": true,
@@ -70,7 +116,23 @@
    "say": "Was it a real snub? Comment below, and follow Star Expose.",
    "kind": "end",
    "q": "Was it a|real snub?",
-   "hl": ["SNUB?", "COMMENT"]
+   "hl": [
+    "SNUB?",
+    "COMMENT"
+   ]
   }
- ]
+ ],
+ "thumb": {
+  "kicker": "AVENGERS: DOOMSDAY \u00b7 VIRAL",
+  "name": "Robert|Downey Jr.",
+  "lines": [
+   "SNUBBED",
+   "SIMU LIU?"
+  ],
+  "key": [
+   "SNUBBED"
+  ],
+  "prop": "camera",
+  "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026"
+ }
 }
