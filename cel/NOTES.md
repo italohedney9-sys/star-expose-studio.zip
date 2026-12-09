@@ -54,3 +54,8 @@ Rules: curiosity gap, never clickbait that the Reel doesn't pay off; no faces/ph
 - Progress bar under the top bar, crimson fill + a tick per scene.
 - `kind: "quote"`: `quote` = list of the star's EXACT words (1–3 short fragments), `who` = attribution line; each fragment is
   revealed from under an exposure bar. Use it for the twist when the source has a direct quote.
+
+## `kind: "press"` — real headlines (Dec 9)
+`items`: 2–3 [OUTLET, "Exact headline"] from outlets that really covered the story (shorten long ones with "…").
+Text only, outlet named — NEVER photos of celebrities (copyright/takedowns) and never invented headlines.
+Great for the scene that states the core fact ("the moment everyone saw"). `tag` can name two outlets.

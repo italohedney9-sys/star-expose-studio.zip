@@ -250,6 +250,27 @@ const SC={
     flash(540,y+h+150,30,CR,oc((lt-1.9)/.3));
   }
 };
+function wrap(t,f,maxW){const ws=String(t).split(' '),L=[];let cur='';for(const w of ws){const n=cur?cur+' '+w:w;if(tw(n,f)>maxW&&cur){L.push(cur);cur=w;}else cur=n;}if(cur)L.push(cur);return L;}
+// real headlines from the outlets that covered the story (text only, outlet named, never photos)
+SC.press=function(lt,d,sc){
+  const items=(sc.items||[]).slice(0,3), cw=WW-2*M-40;
+  const hf=font('head',46), heights=items.map(it=>84+wrap(it[1],hf,cw-80).length*50+20), H=150+heights.reduce((a,b)=>a+b+22,0);
+  windowCard(lt,d,M,760-H/2,WW-2*M,H,'press_coverage',(x,y,w,h)=>{
+    mono(sc.kicker||'',x+48,y+130,CRL,24);
+    if(items.length) mono(items.length+' OUTLETS',x+w-48,y+130,SMOKE,22,1,'right');
+    let yy=y+150;
+    items.forEach((it,i)=>{ const t0=.3+i*.45, p=back((lt-t0)/.32,1.5); const hh=heights[i];
+      if(p>0){ const rot=(i%2?1:-1)*.012*(1-cl(p)*.4);
+        X.save();X.globalAlpha=cl(p);X.translate(x+w/2,yy+hh/2);X.rotate(rot);X.scale(.94+.06*cl(p),.94+.06*cl(p));X.translate(-(x+w/2),-(yy+hh/2));
+        panel(x+20,yy,w-40,hh,{r:16,lv:2,accent:i===items.length-1? .7*oc((lt-t0-.3)/.3):0});
+        X.fillStyle=CR;X.fillRect(x+20,yy+18,6,hh-36);
+        mono(it[0],x+56,yy+48,CRL,22);
+        wrap(it[1],hf,cw-80).forEach((l,j)=>txt(l,x+56,yy+98+j*50,hf,PEARL));
+        X.restore(); }
+      yy+=hh+22; });
+  });
+  if(sc.prop) propTile(sc.prop,WW-M-150,760+H/2-90,150,oc((lt-1.6)/.3));
+};
 SC.quote=function(lt,d,sc){
   const Q=(sc.quote||[]).map(String), who=sc.who||'';
   const H=230+Q.length*190+150;
@@ -287,7 +308,7 @@ window.render=function(t){
   { const p=cl(t/C.dur); X.fillStyle=pa(.08); X.fillRect(M,182,WW-2*M,3); X.fillStyle=CR; X.fillRect(M,182,(WW-2*M)*p,3);
     // a tick per scene
     C.beats.forEach(bb=>{ if(bb.t>0){ X.fillStyle=bb.t<=t?CRL:pa(.25); X.fillRect(M+(WW-2*M)*(bb.t/C.dur)-1,178,2,11);} }); }
-  if(twistAt!==null && t<twistAt && i>0){ const a=.55+.45*Math.sin(t*3); mono('✦ WAIT FOR THE TWIST ✦',540,1235,CRL,22,a,'center'); }
+  if(twistAt!==null && t<twistAt && i>0){ const a=.55+.45*Math.sin(t*3); mono('✦ WAIT FOR THE TWIST ✦',540,1262,CRL,22,a,'center'); }
   captions(t);
 };
 window.renderCover=function(){ window.render(Math.min(2.6, C.beats[1]? C.beats[1].t-.3 : 2.6)); };

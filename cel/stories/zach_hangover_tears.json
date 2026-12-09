@@ -6,34 +6,64 @@
  "tail": 2.6,
  "minDur": 0,
  "ticker": "ZACH GALIFIANAKIS",
- "notes": [["CBC · THE ASSEMBLY", "Season two finale"], ["THE QUESTION", "Are you like Alan?"], ["THE MOMENT", "He walked away in tears"]],
+ "notes": [
+  [
+   "CBC \u00b7 THE ASSEMBLY",
+   "Season two finale"
+  ],
+  [
+   "THE QUESTION",
+   "Are you like Alan?"
+  ],
+  [
+   "THE MOMENT",
+   "He walked away in tears"
+  ]
+ ],
  "cover": {
   "kind": "hook",
   "kicker": "THE HANGOVER",
   "name": "Zach|Galifianakis",
-  "lines": ["BROKE DOWN", "IN TEARS"],
-  "tag": "VIA <b>TMZ</b> · DEC 8, 2026"
+  "lines": [
+   "BROKE DOWN",
+   "IN TEARS"
+  ],
+  "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026"
  },
  "thumb": {
   "badge": "EMOTIONAL",
-  "kicker": "THE HANGOVER · CBC",
+  "kicker": "THE HANGOVER \u00b7 CBC",
   "name": "Zach|Galifianakis",
-  "lines": ["BROKE DOWN", "IN TEARS"],
-  "key": ["TEARS"],
-  "redact": {"label": "THE QUESTION:", "hidden": "ARE YOU ALAN"},
+  "lines": [
+   "BROKE DOWN",
+   "IN TEARS"
+  ],
+  "key": [
+   "TEARS"
+  ],
+  "redact": {
+   "label": "THE QUESTION:",
+   "hidden": "ARE YOU ALAN"
+  },
   "banner": "WATCH WHAT HE SAID",
   "prop": "film",
-  "tag": "VIA <b>TMZ</b> · DEC 8, 2026"
+  "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026"
  },
  "scenes": [
   {
    "say": "Zach Galifianakis just broke down in tears over one question.",
    "kind": "hook",
-   "kicker": "THE HANGOVER · CBC",
+   "kicker": "THE HANGOVER \u00b7 CBC",
    "name": "Zach|Galifianakis",
-   "lines": ["BROKE DOWN", "IN TEARS"],
-   "hl": ["TEARS", "QUESTION."],
-   "tag": "VIA <b>TMZ</b> · DEC 8, 2026",
+   "lines": [
+    "BROKE DOWN",
+    "IN TEARS"
+   ],
+   "hl": [
+    "TEARS",
+    "QUESTION."
+   ],
+   "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026",
    "prop": "film"
   },
   {
@@ -41,9 +71,15 @@
    "kind": "fact",
    "kicker": "WHERE IT HAPPENED",
    "figure": "CBC",
-   "lines": ["THE ASSEMBLY", "~SEASON TWO FINALE"],
-   "hl": ["ASSEMBLY,", "AUTISM"],
-   "tag": "VIA <b>TMZ</b> · DEC 8, 2026",
+   "lines": [
+    "THE ASSEMBLY",
+    "~SEASON TWO FINALE"
+   ],
+   "hl": [
+    "ASSEMBLY,",
+    "AUTISM"
+   ],
+   "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026",
    "prop": "camera"
   },
   {
@@ -51,29 +87,56 @@
    "kind": "name",
    "kicker": "THE QUESTION",
    "name": "Just like|Alan?",
-   "lines": ["ASKED BY DAMON,", "A NONVERBAL INTERVIEWER"],
-   "hl": ["DAMON", "ALAN"],
-   "tag": "VIA <b>TMZ</b> · DEC 8, 2026",
+   "lines": [
+    "ASKED BY DAMON,",
+    "A NONVERBAL INTERVIEWER"
+   ],
+   "hl": [
+    "DAMON",
+    "ALAN"
+   ],
+   "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026",
    "prop": "mic"
   },
   {
    "say": "Zach stood up, walked across the room, and wiped away tears.",
-   "kind": "timeline",
-   "kicker": "THE MOMENT",
-   "name": "He walked away",
-   "items": [["01", "Stood up"], ["02", "Walked across the room"], ["03", "Wiped away tears"]],
-   "hl": ["STOOD", "TEARS."],
-   "tag": "CONFIRMED · <b>PARADE</b>",
-   "prop": "camera"
+   "kind": "press",
+   "kicker": "THE MOMENT EVERYONE SAW",
+   "items": [
+    [
+     "TMZ",
+     "Zach Galifianakis Chokes Up When Asked About Playing Alan in 'The Hangover'"
+    ],
+    [
+     "PARADE",
+     "'The Hangover' Star Walked Away in Tears After a Nonverbal Fan Asked\u2026"
+    ],
+    [
+     "REALITY TEA",
+     "Zach Galifianakis Walks Away Crying After 'Hangover' Question"
+    ]
+   ],
+   "hl": [
+    "STOOD",
+    "TEARS."
+   ],
+   "tag": "VIA <b>TMZ</b> \u00b7 <b>PARADE</b>",
+   "prop": "phone"
   },
   {
    "say": "Then he admitted the comparisons made him want to run away, and not be with people.",
    "kind": "quote",
    "kicker": "IN HIS WORDS",
-   "quote": ["Run away.", "Not be with people."],
+   "quote": [
+    "Run away.",
+    "Not be with people."
+   ],
    "who": "Zach Galifianakis, on being compared to Alan",
-   "hl": ["RUN", "PEOPLE."],
-   "tag": "VIA <b>TMZ</b> · DEC 8, 2026",
+   "hl": [
+    "RUN",
+    "PEOPLE."
+   ],
+   "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026",
    "prop": "heart",
    "twist": true,
    "flash": true
@@ -82,7 +145,10 @@
    "say": "Did this change how you see him? Comment below, and follow Star Expose.",
    "kind": "end",
    "q": "Did this change|how you see him?",
-   "hl": ["CHANGE", "COMMENT"]
+   "hl": [
+    "CHANGE",
+    "COMMENT"
+   ]
   }
  ]
 }
