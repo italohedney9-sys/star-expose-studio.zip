@@ -149,6 +149,12 @@ if story.get('style') == 'lux':
             tw = w.get('ts', c['t0'] + (c['t1']-c['t0'])*j/nw) - 0.03; Lh = int(SR*0.25)
             f = 70+90*np.exp(-np.linspace(0, 20, Lh)); put(fxs, np.sin(2*np.pi*np.cumsum(f)/SR)*env(Lh, d=9), tw, 0.10)
             Lt = int(SR*0.06); put(fxs, sosfilt(hp, rng.standard_normal(Lt))*env(Lt, d=7), tw, 0.035)
+    # outro sting: paparazzi burst — a camera shutter click for every flash (times match STING_FLASHES in keynote_src.html)
+    for i, fp in enumerate([.36, .43, .48, .55, .60, .66, .72, .79]):
+        ts = dur - 2.1 + fp*2.1; L1 = int(SR*0.012); L2 = int(SR*0.03)
+        put(fxs, sosfilt(hp, rng.standard_normal(L1))*env(L1, d=4), ts, 0.16 + 0.04*(i % 3))
+        put(fxs, sosfilt(hp, rng.standard_normal(L2))*env(L2, d=8), ts + 0.045, 0.10)
+        Lw = int(SR*0.09); put(fxs, np.sin(2*np.pi*(2400+800*np.linspace(0, 1, Lw))*np.arange(Lw)/SR)*env(Lw, d=10), ts, 0.015)
     venv = np.convolve(np.abs(v), np.ones(int(SR*0.15))/int(SR*0.15), mode='same'); duck = 1-0.5*np.clip(venv/0.05, 0, 1)
     out = v + music*duck + fxs; out = out/np.abs(out).max()*0.95
     sf.write(f'{work}/mix.wav', np.stack([out, out], 1), SR)

@@ -291,6 +291,59 @@ SC.quote=function(lt,d,sc){
 };
 function FN(sc){const i=C.beats.findIndex(b=>b.scene===sc);return String(i+1).padStart(2,'0');}
 
+
+// ---------- brand sting: the PAPARAZZI EYE (last 2.1 s of every Reel) ----------
+function paparazziEye(cx,cy,S,p){ // S = size of the 400-unit mark; p = 0..1 timeline of the sting
+  const k=S/400, draw=back(p/.22,1.4), lid=io((p-.18)/.16), fl=cl((p-.36)/.08)-cl((p-.5)/.25), star=back((p-.36)/.18,2.2);
+  X.save(); X.translate(cx,cy); X.scale(k*cl(draw,0,1.1),k*cl(draw,0,1.1)); X.translate(-200,-200);
+  X.lineJoin='round'; X.lineCap='round'; X.strokeStyle=PEARL;
+  X.shadowColor=ca(.55); X.shadowBlur=40/k;
+  // body + top
+  X.lineWidth=18; rr(40,120,320,210,26); X.stroke();
+  X.beginPath(); X.moveTo(140,120); X.lineTo(160,82); X.lineTo(240,82); X.lineTo(260,120); X.stroke();
+  // lens
+  X.lineWidth=16; X.beginPath(); X.arc(200,225,72,0,7); X.stroke();
+  X.shadowBlur=0;
+  // the eye opens inside the lens
+  // the eye hunts for the next scoop: darts left, right, up, narrows when it finds it, then locks on the viewer
+  const K=[[.34,0,0],[.40,-22,-3],[.48,-22,-3],[.52,22,2],[.60,22,2],[.64,-12,-8],[.71,-12,-8],[.76,6,-5],[.84,6,-5],[.9,0,0]];
+  let ex=0, ey=0; for(let i=0;i<K.length-1;i++){ const [p0,x0,y0]=K[i],[p1,x1,y1]=K[i+1]; if(p>=p0&&p<=p1){ const u=back((p-p0)/(p1-p0),1.1); ex=x0+(x1-x0)*u; ey=y0+(y1-y0)*u; } } if(p>K[K.length-1][0]){ex=0;ey=0;}
+  const squint=1-.42*(cl((p-.76)/.04)-cl((p-.85)/.04)), blinkL=1-.92*(cl((p-.60)/.025)-cl((p-.625)/.025));
+  X.save(); X.translate(200,225); X.scale(1,Math.max(.04,lid*squint*blinkL)); X.translate(-200,-225);
+  X.beginPath(); X.moveTo(146,225); X.quadraticCurveTo(200,176,254,225); X.quadraticCurveTo(200,274,146,225); X.closePath(); X.fillStyle=CR; X.fill();
+  X.save(); X.clip();
+  X.beginPath(); X.arc(200+ex,225+ey,17,0,7); X.fillStyle=ONYX; X.fill();
+  X.beginPath(); X.arc(206+ex,219+ey,5,0,7); X.fillStyle=PEARL; X.fill();
+  X.restore(); X.restore();
+  // the flash star bursts
+  if(star>0){ X.save(); X.translate(310,80); X.scale(star,star); X.shadowColor=ca(.9); X.shadowBlur=30/k;
+    X.beginPath(); X.moveTo(0,-50); X.quadraticCurveTo(0,0,50,0); X.quadraticCurveTo(0,0,0,50); X.quadraticCurveTo(0,0,-50,0); X.quadraticCurveTo(0,0,0,-50); X.fillStyle=CR; X.fill(); X.restore(); }
+  X.restore();
+  return fl;
+}
+const STING_FLASHES=[.36,.43,.48,.55,.60,.66,.72,.79];
+function sting(t){
+  const T0=C.dur-2.1, p=(t-T0)/2.1; if(p<0) return false;
+  // stage wipes to black around a soft spotlight
+  const a=oc(p/.12); X.save(); X.globalAlpha=a; X.fillStyle=ONYX; X.fillRect(0,0,WW,HH);
+  let g=X.createRadialGradient(540,700,0,540,700,700); g.addColorStop(0,'rgba(40,36,38,1)'); g.addColorStop(1,'rgba(10,10,11,0)'); X.fillStyle=g; X.fillRect(0,0,WW,HH); X.restore();
+  if(a<1) return true;
+  const fl=paparazziEye(540,700,520,p);
+  if(logo.complete&&logo.naturalWidth){ const la=oc((p-.5)/.2), w=420, h=w*logo.naturalHeight/logo.naturalWidth; X.save(); X.globalAlpha=la; X.drawImage(logo,540-w/2,1010+(1-la)*20,w,h); X.restore(); }
+  mono('THE STORY BEHIND THE SPOTLIGHT',540,1120,SMOKE,24,oc((p-.62)/.2),'center');
+  mono('@ILSTARXPOSE',540,1180,CRL,28,oc((p-.7)/.2),'center');
+  // paparazzi burst: many camera flashes popping around the mark (same times as the shutter clicks in build_cel.py)
+  let blink=fl*.35;
+  STING_FLASHES.forEach((fp,i)=>{ const q=(p-fp)/.16; if(q<0||q>1) return;
+    const ang=rnd(i*7+3)*6.283, rad=300+rnd(i*5+1)*180, x=540+Math.cos(ang)*rad*.95, y=700+Math.sin(ang)*rad*1.25;
+    const sz=(70+rnd(i+9)*70)*back(q/.35,2.4)*(1-cl((q-.55)/.45));
+    if(sz>0){ X.save(); X.translate(x,y); X.rotate(rnd(i+2)*.6); X.shadowColor='rgba(244,239,231,.9)'; X.shadowBlur=50;
+      X.beginPath(); X.moveTo(0,-sz); X.quadraticCurveTo(0,0,sz,0); X.quadraticCurveTo(0,0,0,sz); X.quadraticCurveTo(0,0,-sz,0); X.quadraticCurveTo(0,0,0,-sz);
+      X.fillStyle=i%3===0? CRL : PEARL; X.fill(); X.restore(); }
+    blink=Math.max(blink,(.12+rnd(i+4)*.14)*cl(1-q/.3)); });
+  if(blink>0){ X.fillStyle=pa(blink); X.fillRect(0,0,WW,HH); }
+  return true;
+}
 function beatAt(t){let i=0;for(let k=0;k<C.beats.length;k++) if(t>=C.beats[k].t) i=k; return i;}
 const twistAt=(()=>{const b=C.beats.find(b=>b.scene.twist);return b?b.t:null;})();
 const hits=C.caps.flatMap(c=>c.ws.filter(w=>w.g).map(w=>w.ts));
@@ -310,6 +363,7 @@ window.render=function(t){
     C.beats.forEach(bb=>{ if(bb.t>0){ X.fillStyle=bb.t<=t?CRL:pa(.25); X.fillRect(M+(WW-2*M)*(bb.t/C.dur)-1,178,2,11);} }); }
   if(twistAt!==null && t<twistAt && i>0){ const a=.55+.45*Math.sin(t*3); mono('✦ WAIT FOR THE TWIST ✦',540,1262,CRL,22,a,'center'); }
   captions(t);
+  sting(t);
 };
 window.renderCover=function(){ window.render(Math.min(2.6, C.beats[1]? C.beats[1].t-.3 : 2.6)); };
 </script></body></html>

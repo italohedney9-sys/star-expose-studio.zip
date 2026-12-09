@@ -59,3 +59,10 @@ Rules: curiosity gap, never clickbait that the Reel doesn't pay off; no faces/ph
 `items`: 2–3 [OUTLET, "Exact headline"] from outlets that really covered the story (shorten long ones with "…").
 Text only, outlet named — NEVER photos of celebrities (copyright/takedowns) and never invented headlines.
 Great for the scene that states the core fact ("the moment everyone saw"). `tag` can name two outlets.
+
+## Brand mark + outro sting (Dec 9) — on EVERY Reel
+Italo chose the **Paparazzi Eye** (brand/paparazzi-eye.svg): a paparazzi camera with an eye in the lens and a crimson flash star.
+The last 2.1 s of every keynote Reel are the sting (automatic, `sting()` in keynote_src.html): the camera draws in, the eye opens and
+searches left/right/up for the next scoop, squints, locks on the viewer; a paparazzi burst of flashes pops around it (STING_FLASHES)
+with a shutter click for each one in the mix (build_cel.py, same times); then STAR EXPOSE + slogan + @ILSTARXPOSE.
+Use `"tail": 3.4` in stories so the end question breathes before the sting.
