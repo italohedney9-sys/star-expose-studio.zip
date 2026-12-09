@@ -123,7 +123,8 @@
   }
  ],
  "thumb": {
-  "kicker": "AVENGERS: DOOMSDAY \u00b7 VIRAL",
+  "badge": "BREAKING",
+  "kicker": "AVENGERS: DOOMSDAY",
   "name": "Robert|Downey Jr.",
   "lines": [
    "SNUBBED",
@@ -132,6 +133,11 @@
   "key": [
    "SNUBBED"
   ],
+  "redact": {
+   "label": "THE TRUTH:",
+   "hidden": "OUT OF CONTEXT"
+  },
+  "banner": "WAIT FOR THE TWIST",
   "prop": "camera",
   "tag": "VIA <b>TMZ</b> \u00b7 DEC 8, 2026"
  }

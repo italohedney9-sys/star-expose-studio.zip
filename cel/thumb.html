@@ -31,15 +31,27 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--onyx);colo
 #foot{position:absolute;left:var(--m);right:var(--m);top:1520px;display:flex;align-items:center;gap:18px;font-family:'DM Mono';font-weight:500;font-size:24px;letter-spacing:.24em;color:var(--smoke)}
 #foot i{flex:1;height:1px;background:var(--onyx-600)}
 #foot svg{width:26px;height:26px}
+
+#badge{display:inline-flex;align-items:center;gap:14px;background:var(--crimson);color:var(--pearl);font-family:'DM Mono';font-weight:500;font-size:28px;letter-spacing:.2em;padding:12px 22px 10px;margin-bottom:30px}
+#badge i{width:14px;height:14px;border-radius:50%;background:var(--pearl);box-shadow:0 0 0 6px rgba(244,239,231,.25)}
+#redact{margin-top:34px;font-family:'Archivo Narrow';font-weight:700;font-size:78px;line-height:1;text-transform:uppercase;color:var(--smoke);white-space:nowrap;display:flex;align-items:center;gap:22px}
+#redact .bar{position:relative;display:inline-block;height:.86em;min-width:200px;box-shadow:inset 0 -6px 0 var(--crimson);background:var(--pearl);overflow:hidden}
+#redact .bar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(10,10,11,.08) 22px 26px)}
+#redact .peek{position:absolute;left:10px;top:-0.03em;color:var(--onyx);opacity:.14;filter:blur(3px)}
+#banner{position:absolute;left:var(--m);right:var(--m);top:1478px;height:84px;background:var(--crimson);display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-family:'Archivo Narrow';font-weight:700;font-size:48px;letter-spacing:.06em;color:var(--pearl);text-transform:uppercase}
+#banner svg{width:40px;height:40px}
+.circ{position:relative}
+.circ svg{position:absolute;left:-6%;top:-22%;width:112%;height:144%;overflow:visible}
 </style></head><body>
 <div id="spot"></div>
 <svg id="wm" viewBox="0 0 400 400"><path d="M200 0 Q200 200 400 200 Q200 200 200 400 Q200 200 0 200 Q200 200 200 0Z"/></svg>
 <div id="frame"></div>
 <div id="top"><img src="FONTDIR/star-expose-wordmark-dark.svg"><div id="tag"></div></div>
-<div id="body"><div class="kick" id="kick"></div><div class="name" id="name"></div>
+<div id="body"><div id="badge" style="display:none"><i></i><span></span></div><div class="kick" id="kick"></div><div class="name" id="name"></div>
  <div class="vel"><svg viewBox="0 0 400 400"><path d="M200 0 Q200 200 400 200 Q200 200 200 400 Q200 200 0 200 Q200 200 200 0Z" fill="#C8102E"/></svg></div>
- <div class="hook" id="hook"></div></div>
+ <div class="hook" id="hook"></div><div id="redact" style="display:none"></div></div>
 <svg id="prop" viewBox="0 0 400 400"></svg>
+<div id="banner" style="display:none"><span></span><svg viewBox="0 0 40 40"><path d="M10 6 L32 20 L10 34Z" fill="#F4EFE7"/></svg></div>
 <div id="foot"><svg viewBox="0 0 400 400"><path d="M200 0 Q200 200 400 200 Q200 200 200 400 Q200 200 0 200 Q200 200 200 0Z" fill="#C8102E"/></svg><span>THE STORY BEHIND THE SPOTLIGHT</span><i></i></div>
 <script>
 window.renderThumb = async function(T, PROPS){
@@ -50,19 +62,27 @@ window.renderThumb = async function(T, PROPS){
   const key = new Set((T.key||[]).map(w=>w.toUpperCase()));
   document.getElementById('hook').innerHTML = (T.lines||[]).map(l=>`<span>${l.split(' ').map(w=>key.has(w.replace(/[^A-Z0-9']/gi,'').toUpperCase())?`<em>${esc(w)}</em>`:esc(w)).join(' ')}</span>`).join('');
   document.getElementById('prop').innerHTML = (PROPS && PROPS[T.prop]) || '';
+  if(T.badge){ const bd=document.getElementById('badge'); bd.style.display='inline-flex'; bd.querySelector('span').textContent=T.badge; }
+  // circle one word (tabloid red marker)
+  if(T.circle){ document.querySelectorAll('#hook span').forEach(sp=>{ sp.innerHTML=sp.innerHTML.replace(new RegExp('\\b('+T.circle.replace(/[^A-Za-z0-9']/g,'')+'\\S*)','i'),'<b class="circ" style="font-weight:inherit">$1<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M8 34 C6 12 40 4 62 6 C88 8 98 22 94 36 C90 52 56 58 34 55 C14 52 2 42 10 26" fill="none" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:7px"/></svg></b>'); }); }
+  // the "expose": what the Reel reveals, hidden under a bar (only facts that ARE in the Reel)
+  if(T.redact){ const r=document.getElementById('redact'); r.style.display='flex';
+    r.innerHTML=`<span>${esc(T.redact.label||'')}</span><span class="bar" style="flex:0 1 ${Math.min(560,40+String(T.redact.hidden||'XXXXXXX').length*30)}px"></span>`; }
+  if(T.banner){ const bn=document.getElementById('banner'); bn.style.display='flex'; bn.querySelector('span').textContent=T.banner; document.getElementById('foot').style.display='none'; }
+  if(T.badge||T.redact) document.getElementById('body').style.top='420px';
   await document.fonts.ready;
   const fit=(el,max,min,w)=>{ let s=max; el.style.fontSize=s+'px'; while(s>min && [...el.children].some(c=>c.getBoundingClientRect().width>w)){ s-=2; el.style.fontSize=s+'px'; } return s; };
   const W=936;
-  fit(document.getElementById('name'), 230, 120, W);
+  fit(document.getElementById('name'), T.redact?190:230, 110, W);
   // hook stays clear of the prop on its last line
-  const hs=fit(document.getElementById('hook'), 170, 80, W);
+  const hs=fit(document.getElementById('hook'), T.redact?150:170, 80, W);
   const hook=document.getElementById('hook'), prop=document.getElementById('prop'), hb=hook.getBoundingClientRect();
   if(T.prop && PROPS[T.prop]){ const last=hook.lastElementChild.getBoundingClientRect(); const free=1008-last.right;
     if(free>=170){ const z=Math.min(250,free-30); prop.style.width=prop.style.height=z+'px'; prop.style.right='72px'; prop.style.top=(last.top+last.height/2-z/2)+'px'; }
     else { const top=hb.bottom+24, z=Math.max(0,Math.min(230,1490-top)); prop.style.top=top+'px'; prop.style.width=prop.style.height=z+'px'; } }
-  let bottom=Math.max(hb.bottom, prop.getBoundingClientRect().bottom);
-  const dy=Math.max(0,Math.floor((1480-bottom)/2));  // center the block between the top bar and the footer
-  if(dy){ const body=document.getElementById('body'); body.style.top=(470+dy)+'px'; prop.style.top=(parseFloat(getComputedStyle(prop).top)+dy)+'px'; bottom+=dy; }
+  let bottom=Math.max(hb.bottom, prop.getBoundingClientRect().bottom, document.getElementById('redact').getBoundingClientRect().bottom||0);
+  const dy=Math.max(0,Math.floor(((T.banner?1440:1480)-bottom)/2));  // center the block between the top bar and the footer
+  if(dy){ const body=document.getElementById('body'); body.style.top=(document.getElementById('body').offsetTop+dy)+'px'; prop.style.top=(parseFloat(getComputedStyle(prop).top)+dy)+'px'; bottom+=dy; }
   return {hook:hs, bottom};
 };
 </script>

@@ -38,3 +38,13 @@ Daily runs should use THIS copy (it is newer than the design system's).
 - Hook notifications show the story's own headlines: optional story field `notes` [[LABEL, "Short headline"], ...]; otherwise each
   scene's kicker + first line. NEVER invented fan quotes or comments.
 - Captions: a dark toast pill, each word appears at its spoken time, keywords get a crimson block.
+
+## Thumbnail = click magnet (Italo, Dec 9): it must make people NEED to watch the Reel
+Story `thumb` fields (all optional except name/lines):
+- `badge`: urgency pill on top — BREAKING, EXCLUSIVE, JUST IN, UPDATE (only if true).
+- `lines`: the hook as a short question or shock line (≤3 words each), `key`: the word on the crimson block.
+- `circle`: one word circled with the red tabloid marker (use instead of, or with, key).
+- `redact`: {label, hidden} — the "expose": a bar hides what the Reel reveals (e.g. THE TRUTH: ███, WHO: ███, THE REASON: ███).
+  `hidden` must be a real fact that the Reel actually reveals (never a fake promise). Nothing of it is visible on the cover.
+- `banner`: bottom crimson strip with a play arrow — WAIT FOR THE TWIST, THE REAL STORY, SHE FINALLY ANSWERED…
+Rules: curiosity gap, never clickbait that the Reel doesn't pay off; no faces/photos; max ~12 words on the cover.
