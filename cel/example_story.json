@@ -1,0 +1,134 @@
+{
+ "slug": "mariah_lux3",
+ "style": "lux",
+ "theme": "stage",
+ "speed": 1.1,
+ "tail": 2.6,
+ "minDur": 0,
+ "ticker": "MARIAH CAREY SUPER BOWL",
+ "cover": {
+  "kind": "hook",
+  "kicker": "SUPER BOWL LXI",
+  "name": "Mariah|Carey",
+  "lines": [
+   "TAKES THE",
+   "ANTHEM"
+  ],
+  "tag": "CONFIRMED · <b>NFL.COM</b>"
+ },
+ "scenes": [
+  {
+   "say": "Mariah Carey is singing the national anthem at the Super Bowl.",
+   "kind": "hook",
+   "kicker": "SUPER BOWL LXI · OFFICIAL",
+   "name": "Mariah|Carey",
+   "lines": [
+    "WILL SING THE",
+    "NATIONAL ANTHEM"
+   ],
+   "hl": [
+    "ANTHEM",
+    "SUPER",
+    "BOWL"
+   ],
+   "tag": "CONFIRMED · <b>NFL.COM</b>",
+   "prop": "mic"
+  },
+  {
+   "say": "February fourteenth, SoFi Stadium, Los Angeles. The NFL made it official.",
+   "kind": "fact",
+   "kicker": "SAVE THE DATE",
+   "figure": "FEB 14",
+   "lines": [
+    "SUPER BOWL LXI",
+    "~SOFI STADIUM, L.A."
+   ],
+   "hl": [
+    "FEBRUARY",
+    "FOURTEENTH",
+    "OFFICIAL"
+   ],
+   "tag": "VIA <b>NFL.COM</b> · DEC 7, 2026",
+   "prop": "calendar"
+  },
+  {
+   "say": "Lainey Wilson sings America the Beautiful. John Legend sings Lift Every Voice and Sing.",
+   "kind": "list",
+   "kicker": "THE PREGAME",
+   "name": "The lineup",
+   "items": [
+    [
+     "Lainey Wilson",
+     "America the Beautiful"
+    ],
+    [
+     "John Legend",
+     "Lift Every Voice and Sing"
+    ]
+   ],
+   "hl": [
+    "LAINEY",
+    "LEGEND"
+   ],
+   "tag": "VIA <b>NFL.COM</b> · DEC 7, 2026",
+   "prop": "notes"
+  },
+  {
+   "say": "Alicia Keys opens the show, and Jay-Z takes the halftime stage.",
+   "kind": "list",
+   "kicker": "THE SHOW",
+   "name": "Who else",
+   "items": [
+    [
+     "Alicia Keys",
+     "Opening ceremony"
+    ],
+    [
+     "Jay-Z",
+     "Halftime show"
+    ]
+   ],
+   "hl": [
+    "ALICIA",
+    "JAY-Z",
+    "HALFTIME"
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 7, 2026",
+   "prop": "stadium"
+  },
+  {
+   "say": "But here's the twist. Mariah already sang it in 2002. Twenty five years later, she's back.",
+   "kind": "timeline",
+   "kicker": "THE TWIST",
+   "name": "Not her first",
+   "items": [
+    [
+     "2002",
+     "Super Bowl XXXVI"
+    ],
+    [
+     "2027",
+     "Super Bowl LXI"
+    ]
+   ],
+   "hl": [
+    "TWIST",
+    "2002",
+    "BACK"
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 7, 2026",
+   "prop": "trophy",
+   "twist": true,
+   "flash": true
+  },
+  {
+   "say": "Will she hit the whistle note? Comment below, and follow Star Expose.",
+   "kind": "end",
+   "q": "Will she hit the|whistle note?",
+   "hl": [
+    "WHISTLE",
+    "COMMENT"
+   ]
+  }
+ ]
+}
