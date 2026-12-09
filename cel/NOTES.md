@@ -48,3 +48,9 @@ Story `thumb` fields (all optional except name/lines):
   `hidden` must be a real fact that the Reel actually reveals (never a fake promise). Nothing of it is visible on the cover.
 - `banner`: bottom crimson strip with a play arrow — WAIT FOR THE TWIST, THE REAL STORY, SHE FINALLY ANSWERED…
 Rules: curiosity gap, never clickbait that the Reel doesn't pay off; no faces/photos; max ~12 words on the cover.
+
+## Keynote components (Dec 9 update)
+- Frame 0 is readable (hook window starts open; a light glint sweeps the name instead of hiding it).
+- Progress bar under the top bar, crimson fill + a tick per scene.
+- `kind: "quote"`: `quote` = list of the star's EXACT words (1–3 short fragments), `who` = attribution line; each fragment is
+  revealed from under an exposure bar. Use it for the twist when the source has a direct quote.

@@ -118,8 +118,8 @@ function topbar(t,tag){
 
 // ---------- scene kit ----------
 // every scene is a window that expands from its title chip, and collapses into a line on exit
-function windowCard(lt,d,x,y,w,h,title,draw,{accent=0}={}){
-  const e=back(lt/.34,1.2), out=cl((lt-(d-.2))/.2);
+function windowCard(lt,d,x,y,w,h,title,draw,{accent=0,first=false}={}){
+  const e=first? 1 : back(lt/.34,1.2), out=cl((lt-(d-.2))/.2);
   const sy=out>0? 1-io(out)*0.985 : 1, sx=out>0? 1-io(cl(out*1.4-.4))*.9 : 1;
   const ew=40+(w-40)*cl(e,0,1.05), eh=40+(h-40)*cl(e,0,1.05);
   X.save();X.translate(x+w/2,y+h/2);X.scale(sx,sy);X.translate(-(x+w/2),-(y+h/2));
@@ -161,14 +161,16 @@ const SC={
   hook(lt,d,sc){
     storm(lt, Math.min(6, NOTE.length*2), 1-cl((lt-1.4)/.6)*.6);
     windowCard(lt,d,M,440,WW-2*M,780,'BREAKING · EXPOSE FILE 01',(x,y,w,h)=>{
-      mono(sc.kicker||'',x+48,y+130,CRL,24,oc((lt-.3)/.3));
+      mono(sc.kicker||'',x+48,y+130,CRL,24);
       const L=nameLines(sc), px=fit(L,'name',170,90,w-96);
-      lit(()=>L.forEach((l,i)=>txt(l,x+44,y+170+px*.86*(i+1),font('name',px),PEARL)), (lt-.35)/.9, x, x+w);
-      const ry=y+170+px*.86*L.length+48, rp=oc((lt-.9)/.5);
+      L.forEach((l,i)=>txt(l,x+44,y+170+px*.86*(i+1),font('name',px),PEARL));
+      // light glint sweeping across the name (reveal grammar, name readable from frame 0)
+      { const gx=x+(w+400)*oc(lt/1.1)-200; if(lt<1.1){ const g=X.createLinearGradient(gx-160,0,gx+40,0); g.addColorStop(0,pa(0)); g.addColorStop(.8,pa(.18)); g.addColorStop(1,pa(0)); X.save();X.globalCompositeOperation='lighter';X.fillStyle=g;X.fillRect(gx-160,y+150,200,px*.9*L.length+40);X.restore(); } }
+      const ry=y+170+px*.86*L.length+48, rp=oc(.4+lt/.5);
       X.fillStyle=CR;X.fillRect(x+48,ry,(w-96)*rp,3);flash(x+48+(w-96)*rp,ry+1.5,40,CR,rp);
       const hl=sc.lines||[], hp=fit(hl,'head',92,56,w-96);
-      hl.forEach((l,i)=>{const a=oc((lt-1.0-i*.12)/.3);txt(l,x+48,ry+40+hp*(i+1)*.98+(1-a)*20,font('head',hp),PEARL,{a});});
-    },{accent:.0});
+      hl.forEach((l,i)=>{const a=oc(.5+(lt-i*.12)/.3);txt(l,x+48,ry+40+hp*(i+1)*.98+(1-a)*20,font('head',hp),PEARL,{a});});
+    },{accent:.0,first:true});
     if(sc.prop) propTile(sc.prop,WW-M-150,1140,150,oc((lt-1.2)/.3));
   },
   fact(lt,d,sc){
@@ -209,7 +211,7 @@ const SC={
       const li=shown.length-1, cx=x+44+tw(shown[li]||'',font('name',px))+10, on=n<full.length || Math.floor(lt*2.2)%2===0;
       if(on){X.fillStyle=CR;X.fillRect(cx,by+px*.88*li+px*.15,8,px*.82);}
       const ly=by+px*.88*L.length+60; X.fillStyle=CR;X.fillRect(x+48,ly,(w-96)*oc((lt-1.2)/.5),3);
-      (sc.lines||[]).forEach((l,i)=>{const a=oc((lt-1.3-i*.12)/.3), hp=fit(sc.lines,'head',80,48,w-96);txt(l,x+48,ly+30+hp*(i+1),font('head',hp),i?SMOKE:PEARL,{a});});
+      (sc.lines||[]).forEach((l,i)=>{const a=oc((lt-1.3-i*.12)/.3), hp=fit(sc.lines,'head',80,44,w-(sc.prop?230:96));txt(l,x+48,ly+30+hp*(i+1),font('head',hp),i?SMOKE:PEARL,{a});});
     });
     if(sc.prop) propTile(sc.prop,WW-M-150,1050,150,oc((lt-1.4)/.3));
   },
@@ -248,7 +250,24 @@ const SC={
     flash(540,y+h+150,30,CR,oc((lt-1.9)/.3));
   }
 };
-SC.quote=SC.name;
+SC.quote=function(lt,d,sc){
+  const Q=(sc.quote||[]).map(String), who=sc.who||'';
+  const H=230+Q.length*190+150;
+  windowCard(lt,d,M,760-H/2,WW-2*M,H,'transcript.txt',(x,y,w,h)=>{
+    mono(sc.kicker||'',x+48,y+130,CRL,24);
+    // big quote mark
+    txt('“',x+22,y+390,font('fig',210),CR,{a:.9});
+    Q.forEach((q,i)=>{ const t0=.35+i*.75, px=fit(Q,'name',140,70,w-190), yy=y+250+i*190+px*.8;
+      txt(q,x+150,yy,font('name',px),PEARL);
+      // exposure bar slides off the words (the brand's "expose")
+      const p=io((lt-t0)/.55), bw=tw(q,font('name',px))+30;
+      if(p<1){ X.fillStyle=S3; X.fillRect(x+140+bw*p,yy-px*.82,bw*(1-p),px*1.02); X.fillStyle=CR; X.fillRect(x+140+bw*p-3,yy-px*.82,3,px*1.02); } });
+    const a=oc((lt-.5-Q.length*.75)/.3); X.fillStyle=CR;X.fillRect(x+150,y+h-118,60*a,3);
+    txt(who,x+226,y+h-104,font('mid',36),SMOKE,{a});
+  },{accent: sc.twist? oc((lt-1.1)/.3):0});
+  if(sc.twist){ const f=cl(1-lt/.35); if(f>0){X.fillStyle=pa(.22*f);X.fillRect(0,0,WW,HH);} }
+  if(sc.prop) propTile(sc.prop,WW-M-150,760+H/2-90,150,oc((lt-1.6)/.3),sc.twist?.8:0);
+};
 function FN(sc){const i=C.beats.findIndex(b=>b.scene===sc);return String(i+1).padStart(2,'0');}
 
 function beatAt(t){let i=0;for(let k=0;k<C.beats.length;k++) if(t>=C.beats[k].t) i=k; return i;}
@@ -265,6 +284,9 @@ window.render=function(t){
   (SC[sc.kind]||SC.fact)(lt,b.d,sc);
   X.restore();
   topbar(t, sc.tag || (C.beats[0].scene.tag));
+  { const p=cl(t/C.dur); X.fillStyle=pa(.08); X.fillRect(M,182,WW-2*M,3); X.fillStyle=CR; X.fillRect(M,182,(WW-2*M)*p,3);
+    // a tick per scene
+    C.beats.forEach(bb=>{ if(bb.t>0){ X.fillStyle=bb.t<=t?CRL:pa(.25); X.fillRect(M+(WW-2*M)*(bb.t/C.dur)-1,178,2,11);} }); }
   if(twistAt!==null && t<twistAt && i>0){ const a=.55+.45*Math.sin(t*3); mono('✦ WAIT FOR THE TWIST ✦',540,1235,CRL,22,a,'center'); }
   captions(t);
 };
