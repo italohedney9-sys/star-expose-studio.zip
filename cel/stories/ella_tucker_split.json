@@ -1,0 +1,154 @@
+{
+ "slug": "ella_tucker_split",
+ "style": "lux",
+ "theme": "drama",
+ "speed": 1.1,
+ "tail": 3.4,
+ "minDur": 0,
+ "ticker": "ELLA LANGLEY",
+ "notes": [
+  [
+   "TMZ",
+   "Ella & Tucker quietly split"
+  ],
+  [
+   "CBS",
+   "She says she's still single"
+  ],
+  [
+   "SOURCES",
+   "No bad blood"
+  ]
+ ],
+ "cover": {
+  "kind": "hook",
+  "kicker": "ELLA & TUCKER",
+  "name": "Ella|Langley",
+  "lines": [
+   "IT'S",
+   "OVER"
+  ],
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "thumb": {
+  "kicker": "ELLA & TUCKER",
+  "name": "Ella|Langley",
+  "lines": [
+   "IT'S",
+   "OVER"
+  ],
+  "key": [
+   "OVER"
+  ],
+  "redact": {
+   "label": "HER WISH:",
+   "hidden": "A FAMILY"
+  },
+  "banner": "WATCH WHAT SHE SAID",
+  "prop": "heart",
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "scenes": [
+  {
+   "say": "Ella Langley and Tucker Wetmore have reportedly split.",
+   "kind": "hook",
+   "kicker": "COUNTRY MUSIC",
+   "name": "Ella|Langley",
+   "lines": [
+    "SPLIT FROM",
+    "TUCKER WETMORE"
+   ],
+   "hl": [
+    "TUCKER",
+    "SPLIT."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "heart"
+  },
+  {
+   "say": "TMZ first reported they were dating back in September, after a night out in Nashville.",
+   "kind": "fact",
+   "kicker": "HOW IT STARTED",
+   "figure": "SEPT",
+   "lines": [
+    "DATING REPORT",
+    "~A NASHVILLE NIGHT"
+   ],
+   "hl": [
+    "SEPTEMBER,",
+    "NASHVILLE."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "calendar"
+  },
+  {
+   "say": "Now sources tell TMZ they quietly went their separate ways, with no bad blood.",
+   "kind": "press",
+   "kicker": "THE SPLIT",
+   "items": [
+    [
+     "TMZ",
+     "Ella Langley and Tucker Wetmore Split After Brief Romance"
+    ],
+    [
+     "PARADE",
+     "Ella Langley and Tucker Wetmore Split After Less Than 1 Year Together"
+    ],
+    [
+     "EXTRA",
+     "Ella Langley & Tucker Wetmore Quietly Split, Remain on Good Terms…"
+    ]
+   ],
+   "hl": [
+    "QUIETLY",
+    "BLOOD."
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>PARADE</b>",
+   "prop": "phone"
+  },
+  {
+   "say": "It came just days after she told CBS Sunday Morning she's still single.",
+   "kind": "name",
+   "kicker": "SHE HINTED IT",
+   "name": "Still|single",
+   "lines": [
+    "ON CBS",
+    "SUNDAY MORNING"
+   ],
+   "hl": [
+    "DAYS",
+    "SINGLE."
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>EXTRA</b>",
+   "prop": "mic"
+  },
+  {
+   "say": "Her wish? One day I want to settle down and have a family.",
+   "kind": "quote",
+   "kicker": "IN HER WORDS",
+   "quote": [
+    "One day I want",
+    "to settle down",
+    "and have a family."
+   ],
+   "who": "Ella Langley, to CBS Sunday Morning",
+   "hl": [
+    "SETTLE",
+    "FAMILY."
+   ],
+   "tag": "VIA <b>CBS</b> · <b>TMZ</b>",
+   "prop": "heart",
+   "twist": true,
+   "flash": true
+  },
+  {
+   "say": "Do you think they'll get back together? Comment below, and follow Star Expose.",
+   "kind": "end",
+   "q": "Will they get|back together?",
+   "hl": [
+    "BACK",
+    "COMMENT"
+   ]
+  }
+ ]
+}

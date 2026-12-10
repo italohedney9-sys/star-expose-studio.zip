@@ -1,0 +1,159 @@
+{
+ "slug": "travis_lucia_video",
+ "style": "lux",
+ "theme": "drama",
+ "speed": 1.1,
+ "tail": 3.4,
+ "minDur": 0,
+ "ticker": "TRAVIS SCOTT",
+ "notes": [
+  [
+   "TMZ",
+   "Music video shoot in Miami"
+  ],
+  [
+   "GTA VI",
+   "Lucia's actress on set"
+  ],
+  [
+   "THE SONG",
+   "Featured in the game"
+  ]
+ ],
+ "cover": {
+  "kind": "hook",
+  "kicker": "GRAND THEFT AUTO VI",
+  "name": "Travis|Scott",
+  "lines": [
+   "LUCIA IS",
+   "REAL"
+  ],
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "thumb": {
+  "kicker": "GTA VI · MIAMI",
+  "name": "Travis|Scott",
+  "lines": [
+   "LUCIA IS",
+   "REAL"
+  ],
+  "key": [
+   "REAL"
+  ],
+  "redact": {
+   "label": "WHO'S WITH HIM:",
+   "hidden": "MANNI L. PEREZ"
+  },
+  "banner": "THE REAL STORY",
+  "prop": "film",
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "scenes": [
+  {
+   "say": "Travis Scott just brought Lucia from GTA Six into real life.",
+   "kind": "hook",
+   "kicker": "GRAND THEFT AUTO VI",
+   "name": "Travis|Scott",
+   "lines": [
+    "BROUGHT LUCIA",
+    "TO LIFE"
+   ],
+   "hl": [
+    "LUCIA",
+    "LIFE."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "film"
+  },
+  {
+   "say": "He was spotted filming in Miami's Little Haiti with actress Manni Perez.",
+   "kind": "fact",
+   "kicker": "WHERE IT HAPPENED",
+   "figure": "MIAMI",
+   "lines": [
+    "LITTLE HAITI",
+    "~ON SET"
+   ],
+   "hl": [
+    "MIAMI'S",
+    "PEREZ."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "camera"
+  },
+  {
+   "say": "Perez is the voice of Lucia, one of the game's two lead characters.",
+   "kind": "name",
+   "kicker": "WHO SHE IS",
+   "name": "Manni L.|Perez",
+   "lines": [
+    "THE VOICE",
+    "OF LUCIA"
+   ],
+   "hl": [
+    "VOICE",
+    "CHARACTERS."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "mic"
+  },
+  {
+   "say": "Sources tell TMZ it's a music video for his song from the game.",
+   "kind": "press",
+   "kicker": "THE SHOOT",
+   "items": [
+    [
+     "TMZ",
+     "Travis Scott Shoots Music Video With Actress Who Voiced Lucia in 'GTA VI'"
+    ],
+    [
+     "VGTIMES",
+     "Travis Scott Spotted Filming a Music Video With GTA 6's Lucia Actress Manni Perez"
+    ],
+    [
+     "COSMIC BOOK NEWS",
+     "Travis Scott Films GTA 6 Music Video With Lucia Actress Manni L. Perez"
+    ]
+   ],
+   "hl": [
+    "SOURCES",
+    "VIDEO"
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>VGTIMES</b>",
+   "prop": "phone"
+  },
+  {
+   "say": "The twist? Her role in the video is still under wraps, and nobody has commented yet.",
+   "kind": "timeline",
+   "kicker": "THE TWIST",
+   "name": "The real story",
+   "items": [
+    [
+     "NOW",
+     "On set in Miami"
+    ],
+    [
+     "NEXT",
+     "Her role: secret"
+    ]
+   ],
+   "hl": [
+    "TWIST?",
+    "WRAPS,"
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "star",
+   "twist": true,
+   "flash": true
+  },
+  {
+   "say": "Would you watch Lucia in a Travis Scott video? Comment below, and follow Star Expose.",
+   "kind": "end",
+   "q": "Lucia in a|Travis video?",
+   "hl": [
+    "WATCH",
+    "COMMENT"
+   ]
+  }
+ ]
+}

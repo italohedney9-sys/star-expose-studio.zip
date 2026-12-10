@@ -1,0 +1,163 @@
+{
+ "slug": "bieber_party_cops",
+ "style": "lux",
+ "theme": "drama",
+ "speed": 1.1,
+ "tail": 3.4,
+ "minDur": 0,
+ "ticker": "JUSTIN BIEBER",
+ "notes": [
+  [
+   "LAPD",
+   "Loud-party call at 11:30 PM"
+  ],
+  [
+   "THE PARTY",
+   "Bieber's rare holiday set"
+  ],
+  [
+   "TMZ",
+   "Cops arrive around 12:40 AM"
+  ]
+ ],
+ "cover": {
+  "kind": "hook",
+  "kicker": "HOLLYWOOD HOLIDAY PARTY",
+  "name": "Justin|Bieber",
+  "lines": [
+   "COPS CRASH",
+   "HIS SET"
+  ],
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "thumb": {
+  "kicker": "HOLLYWOOD HOLIDAY PARTY",
+  "name": "Justin|Bieber",
+  "lines": [
+   "COPS",
+   "CALLED"
+  ],
+  "key": [
+   "COPS"
+  ],
+  "redact": {
+   "label": "WHAT HE DID:",
+   "hidden": "KEPT SINGING"
+  },
+  "banner": "WAIT FOR THE TWIST",
+  "prop": "notes",
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "scenes": [
+  {
+   "say": "Cops showed up while Justin Bieber was singing Christmas songs.",
+   "kind": "hook",
+   "kicker": "HOLLYWOOD HOLIDAY PARTY",
+   "name": "Justin|Bieber",
+   "lines": [
+    "COPS CRASH",
+    "HIS SET"
+   ],
+   "hl": [
+    "COPS",
+    "CHRISTMAS"
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "notes"
+  },
+  {
+   "say": "It was a star studded holiday party at a four million dollar home in Los Angeles.",
+   "kind": "fact",
+   "kicker": "THE PARTY",
+   "figure": "$4M",
+   "lines": [
+    "PARTY HOUSE",
+    "~LOS ANGELES"
+   ],
+   "hl": [
+    "HOLIDAY",
+    "MILLION"
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>AOL</b>",
+   "prop": "champagne"
+  },
+  {
+   "say": "Neighbors complained about the noise, and police got the call at eleven thirty.",
+   "kind": "name",
+   "kicker": "THE CALL",
+   "name": "Noise|complaint",
+   "lines": [
+    "LAPD CALLED",
+    "AT 11:30 PM"
+   ],
+   "hl": [
+    "NEIGHBORS",
+    "POLICE"
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "phone"
+  },
+  {
+   "say": "Officers arrived around twelve forty and told them to turn the music down.",
+   "kind": "press",
+   "kicker": "THE MOMENT EVERYONE SAW",
+   "items": [
+    [
+     "TMZ",
+     "Justin Bieber's Holiday Party Draws Police After Neighbors Complain About Noise"
+    ],
+    [
+     "JUST JARED",
+     "Police Called to Christmas Party Where Justin Bieber Was Performing After Noise…"
+    ],
+    [
+     "AOL",
+     "Justin Bieber Holiday Performance Interrupted by Police After Noise Complaint…"
+    ]
+   ],
+   "hl": [
+    "OFFICERS",
+    "DOWN."
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>JUST JARED</b>",
+   "prop": "phone"
+  },
+  {
+   "say": "The twist? Justin kept singing until one a.m., and no one was arrested.",
+   "kind": "timeline",
+   "kicker": "THE TWIST",
+   "name": "The real story",
+   "items": [
+    [
+     "11:30",
+     "Loud-party call"
+    ],
+    [
+     "12:40",
+     "Cops arrive"
+    ],
+    [
+     "1 AM",
+     "Still singing"
+    ]
+   ],
+   "hl": [
+    "TWIST?",
+    "ARRESTED."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "mic",
+   "twist": true,
+   "flash": true
+  },
+  {
+   "say": "Would you call the cops on Bieber? Comment below, and follow Star Expose.",
+   "kind": "end",
+   "q": "Would you call|the cops?",
+   "hl": [
+    "COPS",
+    "COMMENT"
+   ]
+  }
+ ]
+}

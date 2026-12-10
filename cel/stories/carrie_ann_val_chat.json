@@ -1,0 +1,149 @@
+{
+ "slug": "carrie_ann_val_chat",
+ "style": "lux",
+ "theme": "drama",
+ "speed": 1.1,
+ "tail": 3.4,
+ "minDur": 0,
+ "ticker": "CARRIE ANN INABA",
+ "notes": [
+  [
+   "PARADE",
+   "Carrie Ann breaks her silence"
+  ],
+  [
+   "OCTOBER",
+   "Val's Oscars slap joke"
+  ],
+  [
+   "THE FALLOUT",
+   "A one-episode suspension"
+  ]
+ ],
+ "cover": {
+  "kind": "hook",
+  "kicker": "DANCING WITH THE STARS",
+  "name": "Carrie Ann|Inaba",
+  "lines": [
+   "WHAT SHE",
+   "TOLD VAL"
+  ],
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "thumb": {
+  "kicker": "DANCING WITH THE STARS",
+  "name": "Carrie Ann|Inaba",
+  "lines": [
+   "WHAT SHE",
+   "TOLD VAL"
+  ],
+  "key": [
+   "TOLD"
+  ],
+  "redact": {
+   "label": "HER WARNING:",
+   "hidden": "THREATS"
+  },
+  "banner": "WATCH WHAT SHE SAID",
+  "prop": "mic",
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "scenes": [
+  {
+   "say": "Carrie Ann Inaba just revealed what she told Val in private.",
+   "kind": "hook",
+   "kicker": "DANCING WITH THE STARS",
+   "name": "Carrie Ann|Inaba",
+   "lines": [
+    "WHAT SHE",
+    "TOLD VAL"
+   ],
+   "hl": [
+    "REVEALED",
+    "PRIVATE."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "mic"
+  },
+  {
+   "say": "It started in October, when Val joked about the Oscars slap after she critiqued his wife.",
+   "kind": "fact",
+   "kicker": "HOW IT STARTED",
+   "figure": "OCT",
+   "lines": [
+    "THE SLAP JOKE",
+    "~AFTER A CRITIQUE"
+   ],
+   "hl": [
+    "OSCARS",
+    "WIFE."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "film"
+  },
+  {
+   "say": "Val was suspended for one episode, then apologized to her in person.",
+   "kind": "name",
+   "kicker": "THE FALLOUT",
+   "name": "Suspended",
+   "lines": [
+    "FOR ONE EPISODE",
+    "THEN AN APOLOGY"
+   ],
+   "hl": [
+    "SUSPENDED",
+    "PERSON."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "gavel"
+  },
+  {
+   "say": "Now she told Parade his comments were out of line and unprofessional.",
+   "kind": "press",
+   "kicker": "SHE BROKE HER SILENCE",
+   "items": [
+    [
+     "TMZ",
+     "Carrie Ann Inaba Reveals Private Chat With Val Chmerkovskiy After 'DWTS' Drama"
+    ],
+    [
+     "CINEMABLEND",
+     "Carrie Ann Was Apparently So Mad About Val's DWTS Comments HR Got Involved"
+    ]
+   ],
+   "hl": [
+    "PARADE",
+    "UNPROFESSIONAL."
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>PARADE</b>",
+   "prop": "phone"
+  },
+  {
+   "say": "Her reality check for Val? I get a lot of threats.",
+   "kind": "quote",
+   "kicker": "IN HER WORDS",
+   "quote": [
+    "I get a lot",
+    "of threats."
+   ],
+   "who": "Carrie Ann Inaba, to Parade",
+   "hl": [
+    "REALITY",
+    "THREATS."
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>PARADE</b>",
+   "prop": "heart",
+   "twist": true,
+   "flash": true
+  },
+  {
+   "say": "Was Val's suspension fair? Comment below, and follow Star Expose.",
+   "kind": "end",
+   "q": "Was the|suspension fair?",
+   "hl": [
+    "FAIR?",
+    "COMMENT"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "slug": "nicky_lobster_salad",
+ "style": "lux",
+ "theme": "drama",
+ "speed": 1.1,
+ "tail": 3.4,
+ "minDur": 0,
+ "ticker": "NICKY HILTON",
+ "notes": [
+  [
+   "THE BOSSTICKS",
+   "The lobster salad story"
+  ],
+  [
+   "THE BACKLASH",
+   "The clip went viral"
+  ],
+  [
+   "TMZ",
+   "Supernanny Jo Frost weighs in"
+  ]
+ ],
+ "cover": {
+  "kind": "hook",
+  "kicker": "THE IVY · LOBSTER SALAD",
+  "name": "Nicky|Hilton",
+  "lines": [
+   "DRAGGED OVER",
+   "A SALAD"
+  ],
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "thumb": {
+  "badge": "VIRAL",
+  "kicker": "THE IVY · LOBSTER SALAD",
+  "name": "Nicky|Hilton",
+  "lines": [
+   "SHAMED",
+   "HER NANNY?"
+  ],
+  "key": [
+   "SHAMED"
+  ],
+  "redact": {
+   "label": "WHO FIRED BACK:",
+   "hidden": "SUPERNANNY"
+  },
+  "banner": "WAIT FOR THE TWIST",
+  "prop": "champagne",
+  "tag": "VIA <b>TMZ</b> · DEC 9, 2026"
+ },
+ "scenes": [
+  {
+   "say": "Nicky Hilton is getting dragged over her nanny's lobster salad.",
+   "kind": "hook",
+   "kicker": "THE BOSSTICKS PODCAST",
+   "name": "Nicky|Hilton",
+   "lines": [
+    "DRAGGED OVER",
+    "A SALAD"
+   ],
+   "hl": [
+    "DRAGGED",
+    "LOBSTER"
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "champagne"
+  },
+  {
+   "say": "On a podcast, she said she was horrified when her nanny picked the fifty four dollar lobster salad from The Ivy.",
+   "kind": "fact",
+   "kicker": "WHAT SHE SAID",
+   "figure": "$54",
+   "lines": [
+    "THE LOBSTER SALAD",
+    "~FROM THE IVY"
+   ],
+   "hl": [
+    "HORRIFIED",
+    "IVY."
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>HUFFPOST</b>",
+   "prop": "champagne"
+  },
+  {
+   "say": "She says she was raised to never order the most expensive thing when someone else pays.",
+   "kind": "name",
+   "kicker": "HER RULE",
+   "name": "Never the|priciest",
+   "lines": [
+    "WHEN SOMEONE",
+    "ELSE PAYS"
+   ],
+   "hl": [
+    "NEVER",
+    "PAYS."
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "ring"
+  },
+  {
+   "say": "The internet turned on her, and the clip went viral.",
+   "kind": "press",
+   "kicker": "THE BACKLASH",
+   "items": [
+    [
+     "TMZ",
+     "Nicky Hilton Called Out By 'Supernanny' Jo Frost For Criticizing Former Nanny's…"
+    ],
+    [
+     "HUFFPOST",
+     "Nicky Hilton's Story About Ex-Nanny's Lunch Order Backfires"
+    ],
+    [
+     "FORBES",
+     "Nicky Hilton's Lobster Salad Row And The Problem With Employee Perks"
+    ]
+   ],
+   "hl": [
+    "INTERNET",
+    "VIRAL."
+   ],
+   "tag": "VIA <b>TMZ</b> · <b>FORBES</b>",
+   "prop": "phone"
+  },
+  {
+   "say": "Then Supernanny Jo Frost fired back. Etiquette works both ways.",
+   "kind": "quote",
+   "kicker": "THE TWIST",
+   "quote": [
+    "Etiquette works",
+    "both ways."
+   ],
+   "who": "Jo Frost, Supernanny, to TMZ",
+   "hl": [
+    "SUPERNANNY",
+    "BOTH"
+   ],
+   "tag": "VIA <b>TMZ</b> · DEC 9, 2026",
+   "prop": "heart",
+   "twist": true,
+   "flash": true
+  },
+  {
+   "say": "Was the nanny wrong? Comment below, and follow Star Expose.",
+   "kind": "end",
+   "q": "Was the nanny|wrong?",
+   "hl": [
+    "WRONG?",
+    "COMMENT"
+   ]
+  }
+ ]
+}
