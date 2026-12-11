@@ -66,3 +66,9 @@ The last 2.1 s of every keynote Reel are the sting (automatic, `sting()` in keyn
 searches left/right/up for the next scoop, squints, locks on the viewer; a paparazzi burst of flashes pops around it (STING_FLASHES)
 with a shutter click for each one in the mix (build_cel.py, same times); then STAR EXPOSE + slogan + @ILSTARXPOSE.
 Use `"tail": 3.4` in stories so the end question breathes before the sting.
+
+## End card = binary vote (Dec 11, Italo asked for more views)
+End scene option `choices: ["A answer", "B answer"]` (2 items, ≤12 chars each, e.g. FAIR / NOT FAIR, YES, CALL / NO WAY).
+Draws two crimson answer chips (A / B) with "VOTE IN THE COMMENTS"; the cursor sways between them and never picks one.
+Without `choices` the old COMMENT BELOW button is drawn. Caption question mirrors it: "Fair or not fair? You decide 👀👇".
+Why: the gossip pages with the highest comment rate (theneighborhoodtalk, defnoodles "X or Y? You decide.") ask a two-sided question.

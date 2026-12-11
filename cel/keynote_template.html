@@ -259,9 +259,24 @@ const SC={
     const px=fit(L,'head',120,70,w-120); L.forEach((l,i)=>txt(l,540,y+110+px*(i+.8),font('head',px),i===L.length-1?CRL:PEARL,{al:'center'}));
     // the button + cursor press
     const bw=520,bh=104,bx=540-bw/2,by=y+h-150, press=cl((lt-1.5)/.12)-cl((lt-1.72)/.12);
+    const CH=Array.isArray(sc.choices)&&sc.choices.length===2?sc.choices:null;
+    let cx,cy;
+    if(CH){ // binary vote (Dec 11): two answer chips, the cursor hovers between them, neither is "picked"
+      const cw2=(w-120-30)/2, ch2=104, y2=y+h-160;
+      CH.forEach((c,i)=>{const bx2=x+60+i*(cw2+30), pp=back((lt-.5-i*.15)/.3,1.4), pulse=.5+.5*Math.sin((lt-1.2)*6+i*Math.PI);
+        if(pp<=0) return; X.save();X.globalAlpha=cl(pp);
+        rr(bx2,y2,cw2,ch2,ch2/2);X.fillStyle=lt>1.2&&pulse>.5?CR:S3;X.fill();
+        X.strokeStyle=CRL;X.lineWidth=3;X.stroke();
+        mono(i?'B':'A',bx2+44,y2+64,SMOKE,26);
+        txt(String(c),bx2+cw2/2+16,y2+68,font('head',fit([String(c)],'head',50,30,cw2-110)),PEARL,{al:'center',ls:1});X.restore();});
+      const cp=io((lt-.7)/.8), sw=Math.sin((lt-1.5)*2.4)*.5+.5;
+      cx=860+((x+60+cw2*.5+sw*(cw2+30))-860)*cp; cy=1250+(y2+72-1250)*cp;
+      mono('VOTE IN THE COMMENTS',540,y2-36,CRL,26,oc((lt-1)/.3),'center');
+    } else {
     X.save();X.translate(540,by+bh/2);X.scale(1-.05*press,1-.05*press);X.translate(-540,-(by+bh/2));
     rr(bx,by,bw,bh,bh/2);X.fillStyle=lt>1.6?CR:S3;X.fill();txt('COMMENT BELOW',540,by+66,font('head',48),PEARL,{al:'center',ls:2});X.restore();
-    const cp=io((lt-.7)/.8), cx=860+(600-860)*cp, cy=1250+(by+70-1250)*cp;
+    const cp=io((lt-.7)/.8); cx=860+(600-860)*cp; cy=1250+(by+70-1250)*cp;
+    }
     if(lt>.6){X.save();X.translate(cx,cy);X.beginPath();X.moveTo(0,0);X.lineTo(0,56);X.lineTo(15,43);X.lineTo(27,68);X.lineTo(37,63);X.lineTo(25,39);X.lineTo(44,38);X.closePath();X.fillStyle=PEARL;X.fill();X.strokeStyle=ONYX;X.lineWidth=3;X.stroke();X.restore();}
     X.restore();
     mono('FOLLOW @ILSTARXPOSE',540,y+h+90,SMOKE,26,oc((lt-1.8)/.4),'center');

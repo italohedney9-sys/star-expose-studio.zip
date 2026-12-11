@@ -143,6 +143,10 @@
    "hl": [
     "FAIR?",
     "COMMENT"
+   ],
+   "choices": [
+    "FAIR",
+    "NOT FAIR"
    ]
   }
  ]

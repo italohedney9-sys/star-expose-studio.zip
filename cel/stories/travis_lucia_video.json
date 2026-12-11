@@ -153,6 +153,10 @@
    "hl": [
     "WATCH",
     "COMMENT"
+   ],
+   "choices": [
+    "I'D WATCH",
+    "PASS"
    ]
   }
  ]

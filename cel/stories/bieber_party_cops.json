@@ -157,6 +157,10 @@
    "hl": [
     "COPS",
     "COMMENT"
+   ],
+   "choices": [
+    "YES, CALL",
+    "NO WAY"
    ]
   }
  ]

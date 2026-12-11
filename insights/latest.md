@@ -10,3 +10,15 @@ Rules for today:
 3. Follow-ups of a viral story keep winning (Bethenny joining the Nicky Hilton lobster drama = 797K in 8 s): when a story is already trending, the next beat (someone else reacting) is a strong pick.
 4. Our lowest skip rate came from a concrete number + an unresolved apology ("fired after 4 days… still waiting") — put a number and an open loop in frame 0.
 5. Comment bait = a binary judgment ("what's it giving?", "smash or pass", "who's right?"): keep the yes/no end card and 👀👇.
+
+## Extra scan — Dec 11 (Italo: "check the gossip pages for inspiration")
+Pages: deuxmoi, theneighborhoodtalk, thejasminebrand, defnoodles, popbase (bossip/celebritygossip/gossipofthecity/baller.alert/comments.by.celebs returned nothing).
+- deuxmoi Mindy Kaling red-carpet clip 1.19M (16 s): ultra-short, one moment.
+- theneighborhoodtalk "Neighbors, if you were the nanny are you accepting? 👀" (Nicky Hilton story) 273K / 1,626 comments — a 2nd-person "if you were…" question = the most comments per view in the whole scan.
+- defnoodles closes every caption with "X or Y? You decide." (Nicky Hilton: "Basic etiquette or rich entitlement? You decide." 129K, 223 comments).
+- thejasminebrand Ray J "one more time" 178K / 733 comments: dialogue with exact quotes back-and-forth.
+- The Nicky Hilton lobster story was on 4 of the pages at once (E!, defnoodles x2, TNHT): stories trending on several pages = safest pick.
+New rules (apply from the next production):
+6. End card = binary vote (`choices` [A,B]) + caption "A or B? You decide 👀👇" — or a 2nd-person "If you were ___, would you…?".
+7. Story pick: prefer the TMZ story that is ALSO trending on 2+ of the scanned gossip pages, or the newest follow-up of one already viral.
+8. Frame 0 = name + a number or an open question; target 28–32 s total.
